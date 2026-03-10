@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rooms — Serenity Lodge</title>
+  <meta name="description" content="Explore our rooms: Standard, Deluxe, and Suite. Amenities, photos, and seasonal pricing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0e0e0c;--surface:#1a1a18;--text:#f0ede6;--accent:#c9a84c;--header-height:80px}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);margin:0}
+    .site-header{position:fixed;top:0;left:0;right:0;height:var(--header-height);background:rgba(14,14,12,.92);z-index:1000}
+    .logo{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:600;color:var(--text)}
+    .main-nav a{color:#6a6a62;text-decoration:none}
+    .progress-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(135deg,#c9a84c,#f0d080,#c9a84c);z-index:1001;width:0%;transform-origin:left}
+  </style>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LodgingBusiness","name":"Serenity Lodge","description":"Rooms at Serenity Lodge: Standard, Deluxe, Suite.","image":"https://images.unsplash.com/photo-1623718649591-311775a30c43?w=1200&q=80","telephone":"+918310054529","address":{"@type":"PostalAddress","addressLocality":"Near Valley View Point","addressRegion":"Himachal Pradesh","addressCountry":"IN"},"priceRange":"₹₹","checkinTime":"12:00","checkoutTime":"11:00"}
+  </script>
+  <script type="application/ld+json" id="breadcrumbSchema">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://example.com/index.html"},{"@type":"ListItem","position":2,"name":"Rooms","item":"https://example.com/rooms.html"},{"@type":"ListItem","position":3,"name":"Our Rooms"}]}
+  </script>
+</head>
+<body class="no-pull-refresh">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GA_MEASUREMENT_ID"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'GA_MEASUREMENT_ID');
+  </script>
+
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container">
+      <a href="index.html" class="logo">Serenity Lodge</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="rooms.html" class="active">Rooms</a>
+        <a href="index.html#services">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="booking.html">Book</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="rooms-layout">
+    <aside class="booking-widget-sidebar" id="bookingWidget">
+      <h4 style="margin-bottom: 0.5rem; font-size: 1rem;">Your stay</h4>
+      <p class="widget-dates" id="widgetDates">Select dates on booking page</p>
+      <p class="widget-price" id="widgetPrice">—</p>
+      <a href="booking.html" class="btn btn-primary" id="widgetCta">Check Availability</a>
+    </aside>
+
+    <div class="rooms-main container">
+      <h1 style="margin-bottom: 1rem;">Our Rooms</h1>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">Choose Standard, Deluxe, or Suite. Each room type includes 7 photos below so you can see everything — bed, bathroom, view, and amenities. All rooms include WiFi, AC, and thoughtful touches.</p>
+      <p class="rooms-nav-hint"><strong>Click a room below</strong> — you’ll jump to that room’s details, photos, and pricing on this page.</p>
+
+      <!-- Room selector tabs -->
+      <div class="room-tabs-wrap" style="display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap;">
+        <a href="#standard" class="btn btn-outline room-tab" data-room="standard">Standard Room — view details</a>
+        <a href="#deluxe" class="btn btn-outline room-tab" data-room="deluxe">Deluxe Room — view details</a>
+        <a href="#suite" class="btn btn-outline room-tab" data-room="suite">Suite — view details</a>
+      </div>
+
+      <!-- Standard Room -->
+      <article id="standard" class="room-detail" data-room="standard">
+        <div class="room-detail-hero">
+          <img src="https://images.unsplash.com/photo-1623718649591-311775a30c43?w=1200&q=80" alt="Standard Room" loading="lazy">
+        </div>
+        <div class="room-gallery" id="gallery-standard">
+          <img src="https://images.unsplash.com/photo-1623718649591-311775a30c43?w=600&q=80" alt="Standard room main" loading="lazy" data-index="0">
+          <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&q=80" alt="Standard bed" loading="lazy" data-index="1">
+          <img src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?w=600&q=80" alt="Standard bathroom" loading="lazy" data-index="2">
+          <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=600&q=80" alt="Standard view" loading="lazy" data-index="3">
+          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&q=80" alt="Standard seating" loading="lazy" data-index="4">
+          <img src="https://images.unsplash.com/photo-1695124566076-9e510f268acf?w=600&q=80" alt="Standard desk" loading="lazy" data-index="5">
+          <img src="https://images.unsplash.com/photo-1562438668-bcf0ca6578f0?w=600&q=80" alt="Standard window" loading="lazy" data-index="6">
+        </div>
+        <p class="room-gallery-label">All 7 photos — click any image to open lightbox</p>
+        <div class="room-detail-content">
+          <h2>Standard Room</h2>
+          <p class="room-size">280 sq ft</p>
+          <p class="room-occupancy">Max 2 guests</p>
+          <p><strong>What this room has:</strong> One king bed, en-suite bathroom with hot shower and toiletries, work desk, wardrobe, flat-screen TV, and large window with mountain or garden view. Ideal for couples or solo travellers. Complimentary WiFi, AC, and daily housekeeping. Tea/coffee maker in room.</p>
+          <div class="amenities-grid" id="amenities-standard"></div>
+          <div class="seasonal-pricing" data-room="standard">
+            <h4>Seasonal rates</h4>
+            <div class="seasonal-tabs">
+              <button type="button" class="active" data-season="offpeak">Off-Peak</button>
+              <button type="button" data-season="peak">Peak</button>
+              <button type="button" data-season="superpeak">Super Peak</button>
+            </div>
+            <p class="seasonal-price-display" id="price-standard">₹3,500 <span style="font-weight:400;color:var(--text-muted);">/ night</span></p>
+          </div>
+        </div>
+        <div class="similar-rooms">
+          <h3>Similar rooms — click to go to that room on this page</h3>
+          <div class="room-cards">
+            <a href="#deluxe" class="room-card"><div class="room-card-image-wrap"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400&q=80" alt="Deluxe" loading="lazy"></div><div class="room-card-body"><h3>Deluxe Room</h3><p class="room-meta">Up to 3 guests</p><p class="room-price">₹4,500 <span>/ night</span></p><span class="room-card-cta">View Deluxe details →</span></div></a>
+            <a href="#suite" class="room-card"><div class="room-card-image-wrap"><img src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?w=400&q=80" alt="Suite" loading="lazy"></div><div class="room-card-body"><h3>Suite</h3><p class="room-meta">Up to 4 guests</p><p class="room-price">₹6,500 <span>/ night</span></p><span class="room-card-cta">View Suite details →</span></div></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Deluxe Room -->
+      <article id="deluxe" class="room-detail" data-room="deluxe">
+        <div class="room-detail-hero">
+          <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1200&q=80" alt="Deluxe Room" loading="lazy">
+        </div>
+        <div class="room-gallery" id="gallery-deluxe">
+          <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&q=80" alt="Deluxe room main" loading="lazy" data-index="0">
+          <img src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?w=600&q=80" alt="Deluxe bed" loading="lazy" data-index="1">
+          <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=600&q=80" alt="Deluxe balcony" loading="lazy" data-index="2">
+          <img src="https://images.unsplash.com/photo-1623718649591-311775a30c43?w=600&q=80" alt="Deluxe view" loading="lazy" data-index="3">
+          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&q=80" alt="Deluxe bathroom" loading="lazy" data-index="4">
+          <img src="https://images.unsplash.com/photo-1695124566076-9e510f268acf?w=600&q=80" alt="Deluxe seating" loading="lazy" data-index="5">
+          <img src="https://images.unsplash.com/photo-1562438668-bcf0ca6578f0?w=600&q=80" alt="Deluxe mini bar" loading="lazy" data-index="6">
+        </div>
+        <p class="room-gallery-label">All 7 photos — click any image to open lightbox</p>
+        <div class="room-detail-content">
+          <h2>Deluxe Room</h2>
+          <p class="room-size">350 sq ft</p>
+          <p class="room-occupancy">Max 3 guests</p>
+          <p><strong>What this room has:</strong> King bed plus optional extra bed, private balcony with seating, en-suite with bathtub and shower, mini bar, safe, and sitting area. Room service available. Mountain or valley view. WiFi, AC, smart TV, and premium toiletries. Perfect for couples or small families.</p>
+          <div class="amenities-grid" id="amenities-deluxe"></div>
+          <div class="seasonal-pricing" data-room="deluxe">
+            <h4>Seasonal rates</h4>
+            <div class="seasonal-tabs">
+              <button type="button" class="active" data-season="offpeak">Off-Peak</button>
+              <button type="button" data-season="peak">Peak</button>
+              <button type="button" data-season="superpeak">Super Peak</button>
+            </div>
+            <p class="seasonal-price-display" id="price-deluxe">₹4,500 <span style="font-weight:400;color:var(--text-muted);">/ night</span></p>
+          </div>
+        </div>
+        <div class="similar-rooms">
+          <h3>Similar rooms — click to go to that room on this page</h3>
+          <div class="room-cards">
+            <a href="#standard" class="room-card"><div class="room-card-image-wrap"><img src="https://images.unsplash.com/photo-1623718649591-311775a30c43?w=400&q=80" alt="Standard" loading="lazy"></div><div class="room-card-body"><h3>Standard Room</h3><p class="room-price">₹3,500 <span>/ night</span></p><span class="room-card-cta">View Standard details →</span></div></a>
+            <a href="#suite" class="room-card"><div class="room-card-image-wrap"><img src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?w=400&q=80" alt="Suite" loading="lazy"></div><div class="room-card-body"><h3>Suite</h3><p class="room-price">₹6,500 <span>/ night</span></p><span class="room-card-cta">View Suite details →</span></div></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Suite -->
+      <article id="suite" class="room-detail" data-room="suite">
+        <div class="room-detail-hero">
+          <img src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?w=1200&q=80" alt="Suite" loading="lazy">
+        </div>
+        <div class="room-gallery" id="gallery-suite">
+          <img src="https://images.unsplash.com/photo-1564078516393-cf04bd966897?w=600&q=80" alt="Suite living area" loading="lazy" data-index="0">
+          <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?w=600&q=80" alt="Suite bedroom" loading="lazy" data-index="1">
+          <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&q=80" alt="Suite view" loading="lazy" data-index="2">
+          <img src="https://images.unsplash.com/photo-1623718649591-311775a30c43?w=600&q=80" alt="Suite bathroom" loading="lazy" data-index="3">
+          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&q=80" alt="Suite balcony" loading="lazy" data-index="4">
+          <img src="https://images.unsplash.com/photo-1695124566076-9e510f268acf?w=600&q=80" alt="Suite dining" loading="lazy" data-index="5">
+          <img src="https://images.unsplash.com/photo-1562438668-bcf0ca6578f0?w=600&q=80" alt="Suite amenities" loading="lazy" data-index="6">
+        </div>
+        <p class="room-gallery-label">All 7 photos — click any image to open lightbox</p>
+        <div class="room-detail-content">
+          <h2>Suite</h2>
+          <p class="room-size">480 sq ft</p>
+          <p class="room-occupancy">Max 4 guests</p>
+          <p><strong>What this room has:</strong> Separate living room and bedroom, king bed, sofa bed for extra guests, private balcony with mountain view, luxury en-suite with bathtub and walk-in shower, mini bar, coffee machine, and work desk. Room service, turndown, and premium toiletries. WiFi, AC, and smart TV. Our largest and most luxurious option.</p>
+          <div class="amenities-grid" id="amenities-suite"></div>
+          <div class="seasonal-pricing" data-room="suite">
+            <h4>Seasonal rates</h4>
+            <div class="seasonal-tabs">
+              <button type="button" class="active" data-season="offpeak">Off-Peak</button>
+              <button type="button" data-season="peak">Peak</button>
+              <button type="button" data-season="superpeak">Super Peak</button>
+            </div>
+            <p class="seasonal-price-display" id="price-suite">₹6,500 <span style="font-weight:400;color:var(--text-muted);">/ night</span></p>
+          </div>
+        </div>
+        <div class="similar-rooms">
+          <h3>Similar rooms — click to go to that room on this page</h3>
+          <div class="room-cards">
+            <a href="#standard" class="room-card"><div class="room-card-image-wrap"><img src="https://images.unsplash.com/photo-1623718649591-311775a30c43?w=400&q=80" alt="Standard" loading="lazy"></div><div class="room-card-body"><h3>Standard Room</h3><p class="room-price">₹3,500 <span>/ night</span></p><span class="room-card-cta">View Standard details →</span></div></a>
+            <a href="#deluxe" class="room-card"><div class="room-card-image-wrap"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400&q=80" alt="Deluxe" loading="lazy"></div><div class="room-card-body"><h3>Deluxe Room</h3><p class="room-price">₹4,500 <span>/ night</span></p><span class="room-card-cta">View Deluxe details →</span></div></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="sticky-book-bar on-rooms" id="stickyBookBar">
+    <span class="price" id="stickyBarPrice">₹4,500 / night</span>
+    <a href="booking.html" class="btn btn-primary">BOOK NOW →</a>
+  </div>
+
+  <div id="lightbox" class="lightbox-overlay" style="display: none;" aria-hidden="true">
+    <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+    <p class="lightbox-counter" id="lightboxCounter">1 / 5</p>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-nav lightbox-prev" aria-label="Previous">&larr;</button>
+      <img id="lightboxImg" src="" alt="">
+      <button type="button" class="lightbox-nav lightbox-next" aria-label="Next">&rarr;</button>
+    </div>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h4>Serenity Lodge</h4><p style="color: var(--text-muted);">Luxury retreat in the hills.</p></div>
+        <div><h4>Quick links</h4><ul><li><a href="rooms.html">Rooms</a></li><li><a href="index.html#services">Services</a></li><li><a href="bar.html">Bar</a></li><li><a href="restaurant.html">Restaurant</a></li><li><a href="banquet.html">Banquet</a></li><li><a href="spa.html">Spa</a></li><li><a href="pool.html">Pool</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="booking.html">Book</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h4>Contact</h4><ul><li><a href="tel:+918310054529">+91 83100 54529</a></li><li><a href="https://wa.me/918310054529" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">&copy; 2025 Serenity Lodge. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/918310054529" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+  <script defer src="js/main.js"></script>
+  <script>
+    (function() {
+      var ROOM_AMENITIES = {
+        standard: ['WiFi', 'AC', 'TV', 'Hot Water', 'Room Service', 'Balcony', 'King Bed', 'Mini Bar'],
+        deluxe: ['WiFi', 'AC', 'TV', 'Hot Water', 'Room Service', 'Balcony', 'Mountain View', 'King Bed', 'Mini Bar'],
+        suite: ['WiFi', 'AC', 'TV', 'Hot Water', 'Room Service', 'Balcony', 'Mountain View', 'King Bed', 'Mini Bar']
+      };
+      var AMENITY_ICONS = { WiFi: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.7 2.06 7.3 2.06 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>', AC: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>', TV: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>', 'Hot Water': '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>', 'Room Service': '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 18H6V4h12v16zm-6-6c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/></svg>', Balcony: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8h5z"/></svg>', 'Mountain View': '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z"/></svg>', 'King Bed': '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 10V5H3v5H2v9h2v-2h16v2h2v-9h-1zm-8-3h2v2h-2V7zm-4 0h2v2H9V7zM3 7h2v2H3V7zm16 0h2v2h-2V7z"/></svg>', 'Mini Bar': '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 2h14v2H5V2zm0 4h14v2H5V6zm0 4h14v2H5v-2zm0 4h14v2H5v-2zm0 4h14v2H5v-2z"/></svg>' };
+      var SEASON_PRICES = { standard: { offpeak: 3500, peak: 4200, superpeak: 4800 }, deluxe: { offpeak: 4500, peak: 5400, superpeak: 6200 }, suite: { offpeak: 6500, peak: 7800, superpeak: 9000 } };
+      function showRoom(id) {
+        document.querySelectorAll('.room-detail').forEach(function(el) { el.classList.remove('active'); });
+        document.querySelectorAll('.room-tab').forEach(function(t) { t.classList.remove('active'); if (t.getAttribute('data-room') === id) t.classList.add('active'); });
+        var room = document.querySelector('.room-detail[data-room="' + id + '"]');
+        if (room) { room.classList.add('active'); window.scrollTo(0, room.offsetTop - 80); }
+        var price = SEASON_PRICES[id] ? SEASON_PRICES[id].offpeak : 0;
+        var stickyPrice = document.getElementById('stickyBarPrice');
+        if (stickyPrice) stickyPrice.textContent = '₹' + price.toLocaleString('en-IN') + ' / night';
+      }
+      function initAmenities() {
+        ['standard', 'deluxe', 'suite'].forEach(function(roomId) {
+          var el = document.getElementById('amenities-' + roomId);
+          if (!el) return;
+          var list = ROOM_AMENITIES[roomId] || [];
+          el.innerHTML = list.map(function(a) { return '<span class="amenity-item">' + (AMENITY_ICONS[a] || '') + ' ' + a + '</span>'; }).join('');
+        });
+      }
+      function initSeasonalPricing() {
+        document.querySelectorAll('.seasonal-pricing').forEach(function(block) {
+          var roomId = block.getAttribute('data-room');
+          var prices = SEASON_PRICES[roomId];
+          if (!prices) return;
+          var displayEl = block.querySelector('.seasonal-price-display');
+          block.querySelectorAll('.seasonal-tabs button').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              block.querySelectorAll('.seasonal-tabs button').forEach(function(b) { b.classList.remove('active'); });
+              btn.classList.add('active');
+              var season = btn.getAttribute('data-season');
+              var val = prices[season] || prices.offpeak;
+              if (displayEl) { displayEl.classList.add('price-animate'); displayEl.innerHTML = '₹' + val.toLocaleString('en-IN') + ' <span style="font-weight:400;color:var(--text-muted);">/ night</span>'; setTimeout(function() { displayEl.classList.remove('price-animate'); }, 400); }
+            });
+          });
+        });
+      }
+      function initLightbox() {
+        var overlay = document.getElementById('lightbox');
+        var imgEl = document.getElementById('lightboxImg');
+        var counterEl = document.getElementById('lightboxCounter');
+        var captionEl = document.getElementById('lightboxCaption');
+        var closeBtn = overlay && overlay.querySelector('.lightbox-close');
+        var prevBtn = overlay && overlay.querySelector('.lightbox-prev');
+        var nextBtn = overlay && overlay.querySelector('.lightbox-next');
+        var currentGallery = []; var currentIndex = 0;
+        function open(imgs, index) {
+          currentGallery = imgs;
+          currentIndex = index;
+          if (imgEl && imgs[index]) imgEl.src = imgs[index].src;
+          if (counterEl) counterEl.textContent = (index + 1) + ' / ' + imgs.length;
+          if (captionEl) captionEl.textContent = '';
+          if (overlay) { overlay.style.display = 'flex'; overlay.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; }
+          if (typeof gtag === 'function') gtag('event', 'gallery_opened');
+        }
+        function close() { if (overlay) { overlay.style.display = 'none'; overlay.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; } }
+        function show(i) { currentIndex = (i + currentGallery.length) % currentGallery.length; var node = currentGallery[currentIndex]; if (imgEl && node) imgEl.src = node.src; if (counterEl) counterEl.textContent = (currentIndex + 1) + ' / ' + currentGallery.length; }
+        if (closeBtn) closeBtn.addEventListener('click', close);
+        if (overlay) overlay.addEventListener('click', function(e) { if (e.target === overlay) close(); });
+        document.addEventListener('keydown', function(e) { if (e.key === 'Escape') close(); });
+        if (prevBtn) prevBtn.addEventListener('click', function(e) { e.stopPropagation(); show(currentIndex - 1); });
+        if (nextBtn) nextBtn.addEventListener('click', function(e) { e.stopPropagation(); show(currentIndex + 1); });
+        document.querySelectorAll('.room-gallery').forEach(function(gallery) {
+          var imgs = gallery.querySelectorAll('img');
+          imgs.forEach(function(img, i) {
+            img.addEventListener('click', function() { open(Array.from(imgs), i); });
+          });
+        });
+        var touchStartX = 0;
+        if (overlay) {
+          overlay.addEventListener('touchstart', function(e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+          overlay.addEventListener('touchend', function(e) { var dx = e.changedTouches[0].clientX - touchStartX; if (Math.abs(dx) > 50) { if (dx > 0) show(currentIndex - 1); else show(currentIndex + 1); } }, { passive: true });
+        }
+      }
+      function initWidget() {
+        try {
+          var s = sessionStorage.getItem('bookingState');
+          if (s) {
+            var o = JSON.parse(s);
+            var checkIn = o.checkIn; var checkOut = o.checkOut;
+            var datesEl = document.getElementById('widgetDates');
+            var priceEl = document.getElementById('widgetPrice');
+            if (datesEl) datesEl.textContent = (checkIn && checkOut) ? checkIn + ' – ' + checkOut : 'Select dates on booking page';
+            if (priceEl && o.selectedRoom) {
+              var roomPrices = { standard: 3500, deluxe: 4500, suite: 6500 };
+              var nights = 1;
+              if (checkIn && checkOut) {
+                var a = new Date(checkIn), b = new Date(checkOut);
+                nights = Math.max(1, Math.floor((b - a) / (24*60*60*1000)));
+              }
+              var total = (roomPrices[o.selectedRoom] || 4500) * nights;
+              priceEl.textContent = '₹' + total.toLocaleString('en-IN') + ' total';
+            }
+          }
+        } catch (e) {}
+      }
+      function onHashChange() {
+        var hash = (window.location.hash || '#standard').slice(1);
+        var id = ['standard', 'deluxe', 'suite'].indexOf(hash) >= 0 ? hash : 'standard';
+        showRoom(id);
+      }
+      initAmenities();
+      initSeasonalPricing();
+      initLightbox();
+      initWidget();
+      onHashChange();
+      window.addEventListener('hashchange', onHashChange);
+    })();
+  </script>
+</body>
+</html>
